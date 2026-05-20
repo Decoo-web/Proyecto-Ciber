@@ -1,0 +1,95 @@
+main {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 25px;
+}
+
+section {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    backdrop-filter: blur(8px);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+}
+
+section:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 14px 35px rgba(0,0,0,0.18);
+}
+
+h2 {
+    color: #1e3c72;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 14px;
+    background: white;
+}
+
+th {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 16px;
+    text-align: left;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 16px;
+    border-bottom: 1px solid #e5e7eb;
+    transition: background 0.25s ease;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+tr:hover {
+    background: #dbeafe;
+    transform: scale(1.002);
+}
+
+td:first-child,
+th:first-child {
+    padding-left: 22px;
+}
+
+td:last-child,
+th:last-child {
+    padding-right: 22px;
+}
+
+@media (max-width: 768px) {
+    main {
+        padding: 15px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    th,
+    td {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+}

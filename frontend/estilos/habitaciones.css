@@ -1,0 +1,108 @@
+/* Main */
+main {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    animation: fadeIn 0.8s ease;
+}
+
+/* Título principal */
+h1 {
+    text-align: center;
+    color: #1e3c72;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+/* Subtítulo */
+h3 {
+    text-align: center;
+    color: #555;
+    font-weight: 400;
+    margin-bottom: 35px;
+    font-size: 1.2rem;
+}
+
+/* Tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+/* Encabezados */
+th {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 18px;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+/* Celdas */
+td {
+    padding: 18px;
+    border-bottom: 1px solid #e0e0e0;
+    color: #444;
+    transition: background 0.3s ease;
+}
+
+/* Filas alternas */
+tr:nth-child(even) {
+    background: #f7f9fc;
+}
+
+/* Hover */
+tr:hover td {
+    background: #dfe9f7;
+}
+
+/* Primera columna destacada */
+td:first-child {
+    font-weight: bold;
+    color: #2a5298;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    main {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h3 {
+        font-size: 1rem;
+    }
+
+    table {
+        font-size: 0.9rem;
+    }
+
+    th, td {
+        padding: 12px;
+    }
+}
+
+/* Animación suave */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

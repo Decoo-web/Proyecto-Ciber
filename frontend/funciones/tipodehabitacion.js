@@ -67,29 +67,35 @@ async function crearTipoHabitacion() {
             return;
         }
 
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            mostrarMensaje("No hay sesión activa", "danger");
+            return;
+        }
+
         const res = await fetch(`${API}/tipos_habitaciones`, {
             method: "POST",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
             },
             body: JSON.stringify({ tipo })
         });
 
-        let data;
-        try {
-            data = await res.json();
-        } catch {
-            throw new Error("Respuesta inválida del servidor");
-        }
+        const data = await res.json();
 
         if (!res.ok) {
+            if (res.status === 401) {
+                alert("Sesion expirada");
+                logout();
+            }
             throw new Error(data.mensaje || "Error creando tipo de habitación");
         }
 
         document.getElementById("tipo").value = "";
 
         mostrarMensaje("Tipo de habitación creado correctamente", "success");
-
         cargarTiposHabitaciones();
 
     } catch (error) {
@@ -102,23 +108,31 @@ async function eliminarTipoHabitacion(id) {
     try {
         if (!confirm("¿Seguro que quieres eliminar este tipo de habitación?")) return;
 
-        const res = await fetch(`${API}/tipos_habitaciones/${id}`, {
-            method: "DELETE"
-        });
+        const token = localStorage.getItem("token");
 
-        let data;
-        try {
-            data = await res.json();
-        } catch {
-            data = {};
+        if (!token) {
+            mostrarMensaje("No hay sesión activa", "danger");
+            return;
         }
 
+        const res = await fetch(`${API}/tipos_habitaciones/${id}`, {
+            method: "DELETE",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        const data = await res.json();
+
         if (!res.ok) {
+            if (res.status === 401) {
+                alert("Sesion expirada");
+                logout();
+            }
             throw new Error(data.error || "Error eliminando tipo de habitación");
         }
 
         mostrarMensaje("Tipo de habitación eliminado", "success");
-
         cargarTiposHabitaciones();
 
     } catch (error) {

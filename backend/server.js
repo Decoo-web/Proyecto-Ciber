@@ -201,7 +201,7 @@
         }
     });
 
-    app.post('/tipos_habitaciones', verificarToken ,async (req, res) => {
+    app.post('/tipos_habitaciones', verificarToken, async (req, res) => {
         try {
             const { tipo } = req.body;
 
