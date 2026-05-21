@@ -131,22 +131,5 @@ a:hover {
         font-size: 0.95rem;
     }
 
-    .eye {
-        height: 8px;
-    }
-
-    .tear {
-        animation-name: tear-falling;
-        animation-duration: 0.25s;
-        animation-delay: 0s;
-        animation-fill-mode: forwards;
-        animation-timing-function: cubic-bezier(0.075, 0.82, 0.165, 1);
-    }
-
-    .eyebrow.left {
-        animation-name: tears-eyebrow-left;
-        animation-duration: 0.25s;
-        animation-delay: 0.3s;
-    }
+ }
 }
-
