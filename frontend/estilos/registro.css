@@ -5,10 +5,10 @@
     box-sizing: border-box;
 }
 
-/* Fondo general */
+/* Fondo */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(to right, #1e3c72, #2a5298);
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
     height: 100vh;
     display: flex;
     justify-content: center;
@@ -16,16 +16,16 @@ body {
     overflow: hidden;
 }
 
-/* Contenedor principal */
+/* Contenedor */
 .container {
+    width: 100%;
+    max-width: 400px;
     background: rgba(255, 255, 255, 0.97);
     padding: 45px;
-    width: 100%;
-    max-width: 420px;
     border-radius: 20px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
     text-align: center;
-    animation: aparecer 0.8s ease;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    animation: fadeIn 0.8s ease;
 }
 
 /* Título */
@@ -46,14 +46,14 @@ form {
 /* Inputs */
 input {
     padding: 15px;
-    border: 2px solid #d0d7e2;
+    border: 2px solid #d9e1ec;
     border-radius: 12px;
     font-size: 1rem;
     transition: all 0.3s ease;
     outline: none;
 }
 
-/* Efecto focus */
+/* Focus */
 input:focus {
     border-color: #2a5298;
     box-shadow: 0 0 10px rgba(42, 82, 152, 0.3);
@@ -95,16 +95,17 @@ a {
     transition: color 0.3s ease;
 }
 
+/* Hover link */
 a:hover {
     color: #1e3c72;
     text-decoration: underline;
 }
 
 /* Animación */
-@keyframes aparecer {
+@keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(25px);
     }
 
     to {
@@ -115,6 +116,7 @@ a:hover {
 
 /* Responsive */
 @media (max-width: 500px) {
+
     .container {
         margin: 20px;
         padding: 30px;
@@ -123,4 +125,28 @@ a:hover {
     .container h1 {
         font-size: 1.8rem;
     }
+
+    input,
+    button {
+        font-size: 0.95rem;
+    }
+
+    .eye {
+        height: 8px;
+    }
+
+    .tear {
+        animation-name: tear-falling;
+        animation-duration: 0.25s;
+        animation-delay: 0s;
+        animation-fill-mode: forwards;
+        animation-timing-function: cubic-bezier(0.075, 0.82, 0.165, 1);
+    }
+
+    .eyebrow.left {
+        animation-name: tears-eyebrow-left;
+        animation-duration: 0.25s;
+        animation-delay: 0.3s;
+    }
 }
+
